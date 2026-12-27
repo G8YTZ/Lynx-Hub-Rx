@@ -27,6 +27,7 @@ The Hub Rx is the version that will carry on being developed. The Direct Rx stay
 | 5 V 2.5 A micro-USB power supply | The official Zero supply is ideal. |
 | A tuner | A Minitiouner (with its own DC supply), a Knucker or a USB PicoTuner. The card works out which is plugged in. |
 | Micro-USB to mini-USB OTG cable | For a Minitiouner or Knucker. |
+| Micro-USB to micro-USB OTG cable | For a PicoTuner (USB). |
 | Masthead LNA, bias-T and SAW filter for the band | Antenna, LNA, coax, bias-T, SAW filter, then the tuner. |
 | A small OLED display (optional) | See below. Without it, the green light does the same job. |
 
@@ -118,10 +119,6 @@ The first instructions, from the test of 22 December 2026, are in [docs/Remote-R
 ## It never needs a visit
 
 If Wi-Fi fails, or the hub stops answering, the set-up page comes back by itself and says what happened. See [slave/card/README.md](slave/card/README.md) for the full list.
-
-## Building by hand, and the code
-
-You don't need this to use the Hub Rx. [slave/README.md](slave/README.md) is the long guide for building a Remote Rx on a blank Pi (this is how the Direct version is installed); [slave/card/README.md](slave/card/README.md) covers building the image yourself; [slave/UPDATE-DISCIPLINE.md](slave/UPDATE-DISCIPLINE.md) holds the rules that keep the Update button working on units nobody can reach.
 
 ## Status
 
