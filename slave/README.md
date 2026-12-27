@@ -1,6 +1,6 @@
 # Lynx Remote Rx
 
-> **Two versions of the Remote Rx.** This is the **BATC Hub version**, which sends to the BATC hub and is the one that will carry on being developed. There is also a **Direct version**, which sends its picture straight to your own Lynx Rx, for anyone who wants to connect to their own receiver. It lives in the Lynx receiver repository: [lynx-datv-receiver](https://github.com/G8YTZ/lynx-datv-receiver), in its `slave` folder.
+> **Most people don't need this guide.** The BATC Hub version of the Remote Rx is installed by downloading a ready-made card image: see the [main README](../README.md). This is the long guide for building one by hand on a blank Pi. There is also a **Direct version**, which sends its picture straight to your own Lynx Rx and is built this way: [lynx-datv-receiver](https://github.com/G8YTZ/lynx-datv-receiver), in its `slave` folder.
 
 A Remote Rx is a small receiver at another site, built from a Raspberry Pi Zero 2 W and an unmodified tuner. It tunes one DATV signal and sends the picture back to a Lynx receiver at the repeater over SRT, along with its lock, quality readings and callsign. At the repeater it appears as one more receiver, with its own panel and a Watch button.
 
