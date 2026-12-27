@@ -112,7 +112,9 @@ Go by the names on the display, not their order: Some makers swap VCC and GND.
 |---|---|
 | ![No signal](slave/docs/remote-rx-oled-nosignal.jpg) | ![Streaming](slave/docs/remote-rx-oled-streaming.jpg) |
 
-If the picture is two dots out or has rubbish down one edge, put `OLED="sh1106"` or `OLED="ssd1306"` in `/etc/lynx-slave.conf`. `flip` turns it upside down and `off` turns it off. **STREAMING** means locked, connected, and stream data going out; it doesn't mean that anyone is watching.
+**STREAMING** means locked, connected, and stream data going out; it doesn't mean that anyone is watching.
+
+The display type can't be changed on the card. If the picture is out of place or has rubbish down one edge, the receiver has taken your display for the other type: Unplug it, as the receiver works just as well without, and tell Justin which one you have. The 0.96" type is the one that has been tested.
 
 ## Test version
 
