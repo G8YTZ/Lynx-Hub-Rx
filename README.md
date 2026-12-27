@@ -44,12 +44,14 @@ Not a BATC member? [Join the BATC](https://batc.org.uk), or build the [Direct ve
 
 ## Step 1: Get the card image
 
-Download the image from this repository's [Releases page](https://github.com/G8YTZ/Lynx-Hub-Rx/releases/latest): a file ending in `.img.xz`, about 440 MB. The image itself holds no Enigma code and can't join the hub without one. The code has nothing to do with the transmission, which is never encrypted and stays in clear on the air.
+**Download [lynx-remote-rx.zip](https://github.com/G8YTZ/lynx-datv-receiver/releases/download/remote-rx-card/lynx-remote-rx.zip)** (about 620 MB). The link goes to its [download page](https://github.com/G8YTZ/lynx-datv-receiver/releases/tag/remote-rx-card) in the Lynx receiver's repository, which also has its checksums and a smaller `.img.xz` copy.
+
+The image itself holds no Enigma code and can't join the hub without one. The code has nothing to do with the transmission, which is never encrypted and stays in clear on the air.
 
 ## Step 2: Flash the card
 
 1. Install Raspberry Pi Imager from raspberrypi.com/software.
-2. Unpack the `.img.xz` to get the `.img` (about 4.2 GB, so make sure there is room). On a Mac, double-click it. On Windows, install 7-Zip, right-click the file and choose 7-Zip, then Extract Here (on Windows 11 that may be under Show more options).
+2. Unpack the zip to get the `.img` (about 4.2 GB, so make sure there is room). On a Mac, double-click it. On Windows, right-click it and choose Extract All.
 3. In Imager choose **Device** Raspberry Pi Zero 2 W, **Operating system** *Use custom* (at the bottom of the list) and the `.img`, then your microSD card (8 GB or larger; everything on it is erased). Check it's the right one.
 4. If it offers customisation, skip it: The card needs none. Let it finish verifying.
 
@@ -60,9 +62,13 @@ Download the image from this repository's [Releases page](https://github.com/G8Y
 3. Paste or type your **Enigma code**, choose the site's Wi-Fi and type its password. Town and locator are optional.
 4. The set-up Wi-Fi goes away. If it stays off for 10 minutes, you're done. If it comes back, join it again: The page says what went wrong, such as a mistyped password. The password is kept on the receiver only and isn't sent to the hub.
 
-## Step 4: Approve it on the hub
+## Step 4: Get it approved
 
-On the hub's Receivers page it appears as `lynx-rx-ab12`, asking to join, with a six-digit code (also on the display, if fitted). Check the codes match, give it a name, and press **Approve**. A new receiver starts on 437 MHz at 333 kS/s; the frequency and symbol rate (bandwidth for a Knucker) are set at the hub. From then on the hub's page manages it, including the **Update** button. To see how it's getting on from the site's own Wi-Fi, open `http://lynx-rx-ab12.local` with the receiver's own four characters.
+1. **Tell Justin, G8YTZ, that your receiver is waiting.** He sees it on the hub, called `lynx-rx-ab12` or similar, and approves it. Until then the green light gives a double beat.
+2. **Sign in to [Lynx Control](https://g8ytz.github.io/Lynx-Edge/control/)** with your Enigma code. Once approved, your receiver appears there.
+3. **Set what it receives.** A new receiver starts on 437 MHz at 333 kS/s. Press **Change** to set the frequency and the symbol rate (bandwidth for a Knucker). You can manage its Wi-Fi networks there too.
+
+To see how it's getting on from the site's own Wi-Fi, open `http://lynx-rx-ab12.local` with the receiver's own four characters.
 
 ## Step 5: Watch the picture
 
@@ -107,7 +113,7 @@ If the picture is two dots out or has rubbish down one edge, put `OLED="sh1106"`
 
 ## Test version
 
-The first instructions, from the test of 22 December 2026, are in [docs/Remote-Receiver-instructions-test-2026-12-22.pdf](docs/Remote-Receiver-instructions-test-2026-12-22.pdf). They include the recovery tests (power cycles, tuner unplugged, router off for five minutes) and what testers should report. Planned next: a portal where owners change frequency and symbol rate themselves, adding a receiver to a local repeater as an extra input, linked repeaters, a logbook and statistics.
+The first instructions, from the test of 22 December 2026, are in [docs/Remote-Receiver-instructions-test-2026-12-22.pdf](docs/Remote-Receiver-instructions-test-2026-12-22.pdf). They include the recovery tests (power cycles, tuner unplugged, router off for five minutes) and what testers should report. Owners can now change frequency, symbol rate and Wi-Fi themselves, in [Lynx Control](https://g8ytz.github.io/Lynx-Edge/control/). Planned next: adding a receiver to a local repeater as an extra input, linked repeaters, a logbook and statistics.
 
 ## It never needs a visit
 
