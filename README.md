@@ -73,7 +73,9 @@ The image itself holds no Enigma code and can't join the hub without one. The co
 2. **Sign in to [Lynx Control](https://g8ytz.github.io/Lynx-Edge/control/)** with your Enigma code. Once approved, your receiver appears there.
 3. **Set what it receives.** A new receiver starts on 437 MHz at 333 kS/s. Press **Change** to set the frequency and the symbol rate (bandwidth for a Knucker). You can manage its Wi-Fi networks there too.
 
-To see how it's getting on from the site's own Wi-Fi, open `http://lynx-rx-ab12.local` with the receiver's own four characters.
+**The receiver's own status page.** To see how it's getting on, use a phone or computer on the same Wi-Fi and open `http://lynx-rx-ab12.local` with the receiver's own four characters. If that doesn't open, use `http://` followed by its IP address, which the router lists. Type the `http://`, as `https://` doesn't work here.
+
+It shows the frequency, callsign, MER, level and whether the picture is going to the hub; before that, the six-digit joining code. There is nothing to press. **It closes 4 hours after the receiver is switched on**, or 4 hours after it joins a new Wi-Fi, and then nothing is open on the site's network. The receiver carries on as normal. To see the page again, switch it off and on.
 
 ## Step 5: Watch the picture
 
