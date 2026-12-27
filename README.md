@@ -34,7 +34,7 @@ The wiring is in [slave/README.md](slave/README.md#wiring) and [slave/docs/remot
 
 ## Step 1: Get the card image
 
-BATC members who have been sent an **Enigma code** (seven groups of five letters) are also sent the image: a file ending in `.img.xz`, about 440 MB. The code only controls who can add a receiver to the hub, so please don't pass it on. The transmission itself is never encrypted and stays in clear on the air.
+Download the image from this repository's [Releases page](https://github.com/G8YTZ/Lynx-Hub-Rx/releases/latest): a file ending in `.img.xz`, about 440 MB. You also need an **Enigma code** (seven groups of five letters), which the BATC sends to members; the image itself holds no code and can't join the hub without one. The code only controls who can add a receiver to the hub, so please don't pass it on. The transmission itself is never encrypted and stays in clear on the air.
 
 ## Step 2: Flash the card
 
