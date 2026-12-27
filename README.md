@@ -34,22 +34,29 @@ The wiring is in [slave/README.md](slave/README.md#wiring) and [slave/docs/remot
 
 ## Step 1: Get the card image
 
-Download the image (`lynx-remote-rx.img.xz`) from the BATC: *the download link goes here*.
+BATC members who have been sent an **Enigma code** (seven groups of five letters) are also sent the image: a file ending in `.img.xz`, about 440 MB. The code only controls who can add a receiver to the hub, so please don't pass it on. The transmission itself is never encrypted and stays in clear on the air.
 
 ## Step 2: Flash the card
 
-Raspberry Pi Imager: **Device** Raspberry Pi Zero 2 W, **Operating system** *Use custom* and the image, then the card. Unpack the `.img.xz` first and pick the `.img` if Imager won't take it (on a Mac it had to be unpacked). If it offers customisation, choose no: The card needs none.
+1. Install Raspberry Pi Imager from raspberrypi.com/software.
+2. Unpack the `.img.xz` to get the `.img` (about 4.2 GB, so make sure there is room). On a Mac, double-click it. On Windows, install 7-Zip, right-click the file and choose 7-Zip, then Extract Here (on Windows 11 that may be under Show more options).
+3. In Imager choose **Device** Raspberry Pi Zero 2 W, **Operating system** *Use custom* (at the bottom of the list) and the `.img`, then your microSD card (8 GB or larger; everything on it is erased). Check it's the right one.
+4. If it offers customisation, skip it: The card needs none. Let it finish verifying.
 
 ## Step 3: At the site
 
-1. Card in, tuner connected, power on. Within about three minutes a Wi-Fi called **Lynx-Rx-AB12** appears (the last four characters are this receiver's own).
+1. Card in. Antenna to the tuner's top RF input (a Knucker: the lower one, nearest the board). Tuner to the Pi's middle micro-USB socket, marked USB, and power the tuner. Power the Pi through its corner socket, marked PWR IN. Within about three minutes a Wi-Fi called **Lynx-Rx-AB12** appears (the last four characters are this receiver's own).
 2. Join it with a phone. The set-up page opens by itself; if it doesn't, open `http://4.3.2.1`.
 3. Paste or type the **Enigma code** (the hub's joining code, which the BATC sends to members), choose the site's Wi-Fi and type its password. Town and locator are optional.
-4. The set-up Wi-Fi goes away. If it comes back, join it again: The page says what went wrong.
+4. The set-up Wi-Fi goes away. If it stays off for 10 minutes, you're done. If it comes back, join it again: The page says what went wrong, such as a mistyped password. The password is kept on the receiver only and isn't sent to the hub.
 
 ## Step 4: Approve it on the hub
 
-On the hub's Receivers page it appears as `lynx-rx-ab12`, asking to join, with a six-digit code (also on the display, if fitted). Check the codes match, give it a name, and press **Approve**. From then on the hub's page manages it, including the **Update** button.
+On the hub's Receivers page it appears as `lynx-rx-ab12`, asking to join, with a six-digit code (also on the display, if fitted). Check the codes match, give it a name, and press **Approve**. A new receiver starts on 437 MHz at 333 kS/s; the frequency and symbol rate (bandwidth for a Knucker) are set at the hub. From then on the hub's page manages it, including the **Update** button. To see how it's getting on from the site's own Wi-Fi, open `http://lynx-rx-ab12.local` with the receiver's own four characters.
+
+## Step 5: Watch the picture
+
+Once it's approved you're sent a viewing link that starts with `srt://`. Open it in VLC (3.0.17 or later) with Media, Open Network Stream (File, Open Network on a Mac), or try ffplay. There is only a picture while a signal is being received.
 
 More about this in [docs/HUB.md](docs/HUB.md) and [slave/card/README.md](slave/card/README.md).
 
@@ -87,6 +94,10 @@ Go by the names on the display, not their order: Some makers swap VCC and GND.
 | ![No signal](slave/docs/remote-rx-oled-nosignal.jpg) | ![Streaming](slave/docs/remote-rx-oled-streaming.jpg) |
 
 If the picture is two dots out or has rubbish down one edge, put `OLED="sh1106"` or `OLED="ssd1306"` in `/etc/lynx-slave.conf`. `flip` turns it upside down and `off` turns it off. **STREAMING** means locked, connected, and stream data going out; it doesn't mean that anyone is watching.
+
+## Test version
+
+The first instructions, from the test of 22 December 2026, are in [docs/Remote-Receiver-instructions-test-2026-12-22.pdf](docs/Remote-Receiver-instructions-test-2026-12-22.pdf). They include the recovery tests (power cycles, tuner unplugged, router off for five minutes) and what testers should report. Planned next: a portal where owners change frequency and symbol rate themselves, adding a receiver to a local repeater as an extra input, linked repeaters, a logbook and statistics.
 
 ## It never needs a visit
 
