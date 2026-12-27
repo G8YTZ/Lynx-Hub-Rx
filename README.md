@@ -32,9 +32,19 @@ The Hub Rx is the version that will carry on being developed. The Direct Rx stay
 
 The wiring is in [slave/README.md](slave/README.md#wiring) and [slave/docs/remote-rx-wiring.svg](slave/docs/remote-rx-wiring.svg).
 
+## Before you start: Get your Enigma code
+
+You need an **Enigma code** to join a receiver to the hub. **Codes are only issued to BATC members.**
+
+1. **Ask for one:** Contact Justin, G8YTZ, through [QRZ.com](https://www.qrz.com/db/G8YTZ). Give your name, your callsign and the town where the receiver will be.
+2. **Wait for your code:** It is seven groups of five letters. You can make your memory card while you wait.
+3. **Keep it to yourself:** The code is personal. It marks the receiver as yours, and signs you in to [Lynx Control](https://g8ytz.github.io/Lynx-Edge/control/), where you manage it. If it gets out, ask for a new one.
+
+Not a BATC member? [Join the BATC](https://batc.org.uk), or build the [Direct version](https://github.com/G8YTZ/lynx-datv-receiver/tree/beta/slave), which needs no code.
+
 ## Step 1: Get the card image
 
-Download the image from this repository's [Releases page](https://github.com/G8YTZ/Lynx-Hub-Rx/releases/latest): a file ending in `.img.xz`, about 440 MB. You also need an **Enigma code** (seven groups of five letters), which the BATC sends to members; the image itself holds no code and can't join the hub without one. The code only controls who can add a receiver to the hub, so please don't pass it on. The transmission itself is never encrypted and stays in clear on the air.
+Download the image from this repository's [Releases page](https://github.com/G8YTZ/Lynx-Hub-Rx/releases/latest): a file ending in `.img.xz`, about 440 MB. The image itself holds no Enigma code and can't join the hub without one. The code has nothing to do with the transmission, which is never encrypted and stays in clear on the air.
 
 ## Step 2: Flash the card
 
@@ -47,7 +57,7 @@ Download the image from this repository's [Releases page](https://github.com/G8Y
 
 1. Card in. Antenna to the tuner's top RF input (a Knucker: the lower one, nearest the board). Tuner to the Pi's middle micro-USB socket, marked USB, and power the tuner. Power the Pi through its corner socket, marked PWR IN. Within about three minutes a Wi-Fi called **Lynx-Rx-AB12** appears (the last four characters are this receiver's own).
 2. Join it with a phone. The set-up page opens by itself; if it doesn't, open `http://4.3.2.1`.
-3. Paste or type the **Enigma code** (the hub's joining code, which the BATC sends to members), choose the site's Wi-Fi and type its password. Town and locator are optional.
+3. Paste or type your **Enigma code**, choose the site's Wi-Fi and type its password. Town and locator are optional.
 4. The set-up Wi-Fi goes away. If it stays off for 10 minutes, you're done. If it comes back, join it again: The page says what went wrong, such as a mistyped password. The password is kept on the receiver only and isn't sent to the hub.
 
 ## Step 4: Approve it on the hub
