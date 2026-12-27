@@ -31,7 +31,11 @@ The Hub Rx is the version that will carry on being developed. The Direct Rx stay
 | Masthead LNA, bias-T and SAW filter for the band | Antenna, LNA, coax, bias-T, SAW filter, then the tuner. |
 | A small OLED display (optional) | See below. Without it, the green light does the same job. |
 
-The wiring is in [slave/README.md](slave/README.md#wiring) and [slave/docs/remote-rx-wiring.svg](slave/docs/remote-rx-wiring.svg).
+## Wiring
+
+Connect everything with the power off. **Remove the LNB power U-links from a Minitiouner or PicoTuner before you connect an antenna.** A Minitiouner has little protection against a short on the coax, and most masthead LNAs run on 5 V, where LNB power is 13 V or more.
+
+![Hub Rx wiring: Antenna, masthead LNA, bias-T and SAW filter to the tuner; tuner to the Pi's middle USB socket; Wi-Fi to the BATC hub](slave/docs/hub-rx-wiring.svg)
 
 ## Before you start: Get your Enigma code
 
@@ -74,8 +78,6 @@ To see how it's getting on from the site's own Wi-Fi, open `http://lynx-rx-ab12.
 ## Step 5: Watch the picture
 
 Once it's approved you're sent a viewing link that starts with `srt://`. Open it in VLC (3.0.17 or later) with Media, Open Network Stream (File, Open Network on a Mac), or try ffplay. There is only a picture while a signal is being received.
-
-More about this in [docs/HUB.md](docs/HUB.md) and [slave/card/README.md](slave/card/README.md).
 
 ## The green light
 
